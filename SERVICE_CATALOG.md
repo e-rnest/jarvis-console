@@ -106,7 +106,7 @@ not establish truth, and **unavailable** means no accepted check is configured.
 | Matter Server | complete `data/` tree | Treat as opaque fabric state; back up before upgrade, reset, or recommissioning |
 | Receipt | external `morning-brief_schedule-data` volume; read-only config and private key input | Preserve the external volume and deployment secrets separately |
 | Label | application files and its local inventory/audit data in the bind-mounted project | Back up data/audit files according to its README; never infer successful paper output from an HTTP response |
-| Manifest | `data/`, `backups/`, and read-only generated `catalog/` | Use Manifest's integrity-checked backup/isolated-restore workflow; catalog can be regenerated |
+| Manifest | `data/`, `backups/`, and read-only generated `catalog/` | Once the 2026-11-22 release is deployed, the service writes a verified backup to `backups/daily/` each day (status: `GET /api/v1/admin/backup-status`); copy it off the NAS. Use Manifest's integrity-checked backup/isolated-restore workflow; catalog can be regenerated |
 | Manifest Scanner | `state/queue.db` and SQLite sidecars | Back up only while quiesced or with a SQLite-safe method; never delete a queue to clear an incident |
 | Jarvis Scanner | none | Logs are transient; there is no delivery queue |
 | Jeopardy | generated `data/jeopardy.sqlite` mounted read-only | Preserve the source TSV separately or back up the generated corpus |
